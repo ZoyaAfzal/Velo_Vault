@@ -10,18 +10,6 @@ export const Route = createFileRoute("/blog/$slug")({
     if (!post) throw notFound();
     return { post };
   },
-  head: ({ loaderData }) => ({
-    meta: loaderData
-      ? [
-          { title: `${loaderData.post.title} — VeloVault Blog` },
-          { name: "description", content: loaderData.post.excerpt },
-          { property: "og:title", content: loaderData.post.title },
-          { property: "og:description", content: loaderData.post.excerpt },
-          { property: "og:image", content: loaderData.post.image },
-          { name: "twitter:image", content: loaderData.post.image },
-        ]
-      : [],
-  }),
   notFoundComponent: () => (
     <div className="pt-40 pb-20 text-center">
       <h1 className="font-display text-4xl">Article not found</h1>

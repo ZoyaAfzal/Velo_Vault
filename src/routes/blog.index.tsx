@@ -6,17 +6,6 @@ import { BlogCard } from "@/components/BlogCard";
 import { blog } from "@/lib/data/blog";
 
 export const Route = createFileRoute("/blog/")({
-  head: () => ({
-    meta: [
-      { title: "Blog — VeloVault" },
-      {
-        name: "description",
-        content: "Reviews, guides, and stories from the driver's seat — by VeloVault.",
-      },
-      { property: "og:title", content: "Blog — VeloVault" },
-      { property: "og:description", content: "Reviews and stories from the driver's seat." },
-    ],
-  }),
   component: BlogIndex,
 });
 

@@ -5,21 +5,6 @@ import { PageHero } from "@/components/PageHero";
 import { StatsBar } from "@/components/StatsBar";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title: "About — VeloVault" },
-      {
-        name: "description",
-        content:
-          "VeloVault is a curator of extraordinary machines. Meet the founder, mission, and the passion behind the vault.",
-      },
-      { property: "og:title", content: "About — VeloVault" },
-      {
-        property: "og:description",
-        content: "The story, mission, and people behind VeloVault.",
-      },
-    ],
-  }),
   component: AboutPage,
 });
 

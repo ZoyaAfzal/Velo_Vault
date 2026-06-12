@@ -18,18 +18,6 @@ export const Route = createFileRoute("/fleet/$slug")({
     if (!car) throw notFound();
     return { car, related: getRelatedCars(car.slug) };
   },
-  head: ({ loaderData }) => ({
-    meta: loaderData
-      ? [
-          { title: `${loaderData.car.name} — VeloVault` },
-          { name: "description", content: loaderData.car.description },
-          { property: "og:title", content: `${loaderData.car.name} — VeloVault` },
-          { property: "og:description", content: loaderData.car.description },
-          { property: "og:image", content: loaderData.car.image },
-          { name: "twitter:image", content: loaderData.car.image },
-        ]
-      : [],
-  }),
   notFoundComponent: () => (
     <div className="pt-40 pb-20 text-center">
       <h1 className="font-display text-4xl">Vehicle not found</h1>

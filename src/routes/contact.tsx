@@ -16,18 +16,6 @@ import {
 } from "@/components/ui/select";
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: "Contact — VeloVault" },
-      {
-        name: "description",
-        content:
-          "Speak with a VeloVault specialist, book a test drive, or inquire about our curated collection.",
-      },
-      { property: "og:title", content: "Contact — VeloVault" },
-      { property: "og:description", content: "Speak with a VeloVault specialist." },
-    ],
-  }),
   component: ContactPage,
 });
 

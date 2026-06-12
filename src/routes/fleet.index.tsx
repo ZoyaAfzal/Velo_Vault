@@ -15,21 +15,6 @@ import { brands } from "@/lib/data/brands";
 import { cars, carTypes } from "@/lib/data/cars";
 
 export const Route = createFileRoute("/fleet/")({
-  head: () => ({
-    meta: [
-      { title: "Our Fleet — VeloVault" },
-      {
-        name: "description",
-        content:
-          "Browse VeloVault's curated fleet of supercars, luxury, and performance vehicles. Filter by brand, type, and price.",
-      },
-      { property: "og:title", content: "Our Fleet — VeloVault" },
-      {
-        property: "og:description",
-        content: "Curated supercars, luxury, and rare performance vehicles.",
-      },
-    ],
-  }),
   component: FleetPage,
 });
 

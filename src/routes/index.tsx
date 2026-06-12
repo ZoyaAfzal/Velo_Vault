@@ -23,21 +23,6 @@ import { BlogCard } from "@/components/BlogCard";
 import { StatsBar } from "@/components/StatsBar";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "VeloVault - Drive the Extraordinary" },
-      {
-        name: "description",
-        content:
-          "Explore VeloVault's curated fleet of supercars, luxury vehicles, and rare collector machines. Book a test drive today.",
-      },
-      { property: "og:title", content: "VeloVault — Drive the Extraordinary" },
-      {
-        property: "og:description",
-        content: "A curated vault of the world's finest performance and luxury machines.",
-      },
-    ],
-  }),
   component: HomePage,
 });
 

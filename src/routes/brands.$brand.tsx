@@ -11,17 +11,6 @@ export const Route = createFileRoute("/brands/$brand")({
     if (!brand) throw notFound();
     return { brand, cars: getCarsByBrand(params.brand) };
   },
-  head: ({ loaderData }) => ({
-    meta: loaderData
-      ? [
-          { title: `${loaderData.brand.name} — VeloVault` },
-          { name: "description", content: loaderData.brand.tagline },
-          { property: "og:title", content: `${loaderData.brand.name} — VeloVault` },
-          { property: "og:description", content: loaderData.brand.history },
-          { property: "og:image", content: loaderData.brand.image },
-        ]
-      : [],
-  }),
   notFoundComponent: () => (
     <div className="pt-40 pb-20 text-center">
       <h1 className="font-display text-4xl">Brand not found</h1>
