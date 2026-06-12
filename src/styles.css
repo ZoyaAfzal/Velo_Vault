@@ -1,0 +1,119 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-display: "Space Grotesk", sans-serif;
+  --font-sans: "Outfit", sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+
+  --color-obsidian: var(--obsidian);
+  --color-carbon: var(--carbon);
+  --color-chrome: var(--chrome);
+  --color-ember: var(--ember);
+  --color-ember-foreground: var(--ember-foreground);
+  --color-gold: var(--gold);
+  --color-bone: var(--bone);
+}
+
+:root {
+  --radius: 1rem;
+
+  /* VeloVault palette in oklch - Midnight & Electric Violet */
+  --obsidian: oklch(0.14 0.03 270);            /* Deep Midnight Navy */
+  --carbon: oklch(0.2 0.04 270);               /* Dark Slate Blue */
+  --chrome: oklch(0.28 0.05 270);              /* Steel Blue */
+  --ember: oklch(0.7 0.25 310);                /* Electric Violet */
+  --ember-foreground: oklch(0.98 0.01 270);    /* White for contrast */
+  --gold: oklch(0.8 0.15 200);                 /* Cyber Cyan */
+  --bone: oklch(0.96 0.02 270);                /* Icy White */
+
+  /* shadcn semantic tokens mapped onto VeloVault dark palette */
+  --background: var(--obsidian);
+  --foreground: var(--bone);
+  --card: var(--carbon);
+  --card-foreground: var(--bone);
+  --popover: var(--carbon);
+  --popover-foreground: var(--bone);
+  --primary: var(--ember);
+  --primary-foreground: var(--ember-foreground);
+  --secondary: var(--chrome);
+  --secondary-foreground: var(--bone);
+  --muted: var(--chrome);
+  --muted-foreground: oklch(0.6 0.04 270);     /* Muted Steel */
+  --accent: var(--gold);
+  --accent-foreground: var(--obsidian);
+  --destructive: oklch(0.55 0.2 30);
+  --destructive-foreground: var(--bone);
+  --border: var(--chrome);
+  --input: var(--chrome);
+  --ring: var(--ember);
+}
+
+.dark {
+  --background: var(--obsidian);
+  --foreground: var(--bone);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html, body {
+    background-color: var(--color-obsidian);
+    color: var(--color-bone);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--ember) 70%, transparent);
+    color: var(--bone);
+  }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .ember-glow {
+    box-shadow: 0 20px 60px -10px color-mix(in oklab, var(--ember) 35%, transparent);
+  }
+  .ember-text-glow {
+    text-shadow: 0 0 30px color-mix(in oklab, var(--ember) 50%, transparent);
+  }
+  .marquee-mask {
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  }
+}
